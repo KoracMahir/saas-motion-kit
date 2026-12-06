@@ -1,0 +1,9 @@
+{
+  "name": "comic-stil",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npx --yes hyperframes@0.10.15 check",
+    "render": "npx --yes hyperframes@0.10.15 render --quality delivery --resolution landscape --fps 30 --browser-timeout 180 -o renders/comic-stil-silent.mp4"
+  }
+}
