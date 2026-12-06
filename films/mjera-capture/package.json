@@ -1,0 +1,11 @@
+{
+  "name": "mjera-capture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node capture-mjera-flow.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.57.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "mjera-tutorial",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npx --yes hyperframes@0.10.15 check",
+    "render": "npx --yes hyperframes@0.10.15 render --quality delivery --resolution landscape --fps 30 --output renders/mjera-tutorial-1920x1080.mp4"
+  }
+}

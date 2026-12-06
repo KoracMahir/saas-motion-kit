@@ -16,3 +16,24 @@ Thumbs.db
 
 # reference-video breakdowns: other people's work stays on your machine
 .references/
+
+# Radni nalozi first films: keep masters + capture + warm SFX in git
+!films/mjera-promo/renders/
+!films/mjera-promo/renders/*.mp4
+!films/mjera-tutorial/renders/
+!films/mjera-tutorial/renders/*.mp4
+!films/mjera-capture/raw/
+!films/mjera-capture/raw/*.mp4
+!films/mjera-capture/raw/*.webm
+!films/mjera-capture/raw/*.png
+!films/mjera-capture/raw/beats.json
+!films/mjera-capture/raw/restore.json
+!films/mjera-promo/assets/capture/
+!films/mjera-promo/assets/capture/*.mp4
+!films/mjera-tutorial/assets/capture/
+!films/mjera-tutorial/assets/capture/*.mp4
+!films/mjera-promo/assets/sfx/
+!films/mjera-promo/assets/sfx/*.wav
+!films/mjera-tutorial/assets/sfx/
+!films/mjera-tutorial/assets/sfx/*.wav
+films/mjera-capture/raw/storage-state.json
