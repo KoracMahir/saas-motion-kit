@@ -1,0 +1,16 @@
+---
+description: Hard rules for Radni nalozi motion films in this kit clone
+alwaysApply: true
+---
+
+# Radni nalozi motion — hard rules
+
+This clone is the **film factory** for Radni nalozi, not the product. Do not edit kit examples, tools, or kit docs. Do not edit `/agent/repos/radninalozi_web` or `/agent/repos/radni_nalozi_mobile` unless a human asks; they are capture sources only.
+
+- Follow playbook stages 1–7. **Stop at every human gate.** Never auto-approve.
+- **One rule:** no two films feel the same. Invent a new component every film. Run `python tools/variety_audit.py STORYBOARD.md` before build.
+- Clean-or-imaginary UI. Never fake capabilities, customers, or numbers. Missing fact → `TODO`.
+- Product UI language as in the apps (Bosnian `lang="bs"`, labels: Nalozi, Novi nalog, Zadužen, Status, Završeno). Film copy matches the brief language.
+- Official logo only. No progress bars, no gradient text, no pure #000/#fff, no bounce/elastic on UI.
+- Credit references by name and link; borrow grammar, never assets.
+- Default formats: 15–40s silent landing loop, 30–45s feature, 15s social. Work in `films/<slug>/`. Start from `templates/radni-nalozi/BRIEF.md`. Skills: `.cursor/skills/saas-motion-video` + `.cursor/skills/radni-nalozi-film` (Claude: `/saas-motion-video`).
