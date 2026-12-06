@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Radni nalozi · Comic stil</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" integrity="sha384-sG0Hv1tP1lZCk9KQmrIbY/XNwi+OY84GQqhMscbnsoBFqAz8KNCil1kvfL3Hbbk2" crossorigin="anonymous"></script>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-ext-400.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-ext-600.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-ext-700.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-800.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-ext-800.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:block;src:url("assets/fonts/source-sans-3-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:block;src:url("assets/fonts/source-sans-3-latin-ext-400.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:block;src:url("assets/fonts/source-sans-3-latin-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:block;src:url("assets/fonts/source-sans-3-latin-ext-600.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-display:block;src:url("assets/fonts/source-sans-3-latin-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-display:block;src:url("assets/fonts/source-sans-3-latin-ext-700.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+
+:root{
+  --ink:#1A1C1E; --paper:#F7F6F3; --accent:#0F6E56; --ws:#3F4944;
+  --amber:#C4A35A; --hitno:#B42318; --zapr:#175CD3; --izmj:#DC6803; --mont:#0F6E56;
+  --mint:#7EAEA0; --sans:"Plus Jakarta Sans",system-ui,sans-serif; --ui:"Source Sans 3",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ink)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--paper);font-family:var(--sans);color:var(--ink)}
+.clip{position:absolute;inset:0;overflow:hidden}
+#cam{position:absolute;inset:0;transform-origin:960px 540px}
+#page{position:absolute;inset:0}
+
+/* Ben-Day paper */
+#dots{position:absolute;inset:0}
+.frame{position:absolute;left:28px;top:28px;width:1864px;height:1024px;border:10px solid var(--ink);pointer-events:none;z-index:8}
+
+/* captions */
+.cap{position:absolute;z-index:12;background:var(--amber);border:6px solid var(--ink);padding:10px 18px;font:800 28px/1.1 var(--sans);color:var(--ink);letter-spacing:.02em;white-space:nowrap}
+#cap1{left:48px;top:48px}
+#cap2{left:48px;top:48px}
+#capA{left:64px;top:132px}
+#capB{left:992px;top:132px}
+#capC{left:64px;top:606px}
+#capD{left:992px;top:606px}
+
+.k{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-height:.95;color:var(--ink);text-align:center}
+.fx{font-family:var(--sans);font-weight:800;letter-spacing:.02em;line-height:1;color:var(--paper);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-shadow:8px 8px 0 var(--ink);text-align:center}
+
+#balloon{position:absolute;left:560px;top:220px;width:820px;height:280px;z-index:11}
+#balloon svg{width:100%;height:100%}
+#balloon .k{position:absolute;left:80px;top:72px;width:660px;font-size:72px}
+
+/* torn tickets */
+.ticket{position:absolute;z-index:9;width:340px;height:210px;background:var(--paper);border:5px solid var(--ink);padding:18px 20px;box-shadow:8px 8px 0 var(--ink)}
+.ticket .num{font:800 22px var(--sans);color:var(--accent)}
+.ticket .ttl{font:700 26px/1.15 var(--sans);margin-top:8px}
+.ticket .who{font:600 18px var(--ui);color:var(--ws);margin-top:10px}
+.ticket .chip{display:inline-block;margin-top:12px;padding:4px 10px;border:3px solid var(--ink);font:700 14px var(--ui);color:var(--paper)}
+#t1{left:180px;top:360px}
+#t2{left:780px;top:420px}
+#t3{left:1280px;top:300px}
+#t4{left:520px;top:620px}
+
+/* GutterZip */
+.gutter{position:absolute;z-index:10;background:var(--ink);overflow:hidden}
+#gv{left:944px;top:116px;width:32px;height:916px;transform-origin:50% 0%}
+#gh{left:48px;top:558px;width:1824px;height:32px;transform-origin:0% 50%}
+.teeth{position:absolute;inset:0;background-repeat:repeat;background-size:32px 24px}
+#gv .teeth{background-image:linear-gradient(135deg,var(--paper) 25%,transparent 25%),linear-gradient(225deg,var(--paper) 25%,transparent 25%);background-size:32px 24px}
+#gh .teeth{background-image:linear-gradient(45deg,var(--paper) 25%,transparent 25%),linear-gradient(135deg,var(--paper) 25%,transparent 25%);background-size:24px 32px}
+
+/* panels */
+.panel{position:absolute;z-index:6;overflow:hidden;border:8px solid var(--ink);background:var(--paper)}
+#pA{left:48px;top:116px;width:896px;height:442px}
+#pB{left:976px;top:116px;width:896px;height:442px}
+#pC{left:48px;top:590px;width:896px;height:442px}
+#pD{left:976px;top:590px;width:896px;height:442px}
+.panel .fill{position:absolute;inset:0}
+.ui{position:absolute;left:28px;right:28px;top:78px;bottom:24px;background:var(--paper);border:4px solid var(--ink);padding:18px 22px}
+.lab{font:600 16px var(--ui);color:var(--ws);margin-bottom:4px}
+.fld{height:40px;border:2px solid rgba(63,73,68,.35);padding:0 12px;display:flex;align-items:center;font:600 20px var(--ui);margin-bottom:12px;background:#EEF1EE}
+.row{display:flex;gap:12px}
+.row .col{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--paper);font:800 20px var(--sans);padding:12px 22px;border:4px solid var(--ink)}
+.chip{display:inline-block;padding:5px 12px;border:3px solid var(--ink);font:700 16px var(--ui);color:var(--paper)}
+.chip.zapr{background:var(--zapr)}
+.chip.izmj{background:var(--izmj)}
+.chip.mont{background:var(--mont)}
+.chip.hit{background:var(--hitno);margin-left:8px}
+.ord{font:800 22px var(--sans);color:var(--accent)}
+
+/* cube */
+#cubeWrap{position:absolute;left:1240px;top:300px;width:96px;height:96px;perspective:700px;z-index:13}
+.cube{width:80px;height:80px;position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(34deg)}
+.cube i{position:absolute;width:80px;height:80px;border:4px solid var(--ink);background:var(--paper)}
+.cube .f{transform:translateZ(40px);background:#D7E8E2}
+.cube .bk{transform:rotateY(180deg) translateZ(40px)}
+.cube .r{transform:rotateY(90deg) translateZ(40px);background:#C4A35A}
+.cube .l{transform:rotateY(-90deg) translateZ(40px)}
+.cube .u{transform:rotateX(90deg) translateZ(40px);background:var(--accent)}
+.cube .dn{transform:rotateX(-90deg) translateZ(40px)}
+#zadChip{position:absolute;left:1280px;top:360px;z-index:13;background:var(--paper);border:4px solid var(--ink);padding:10px 16px;font:700 22px var(--ui);box-shadow:6px 6px 0 var(--ink)}
+#zadChip b{display:block;font:600 13px var(--ui);color:var(--ws)}
+
+/* lupa */
+#lupa{position:absolute;left:240px;top:760px;width:160px;height:160px;z-index:14}
+#lupa .glass{width:110px;height:110px;border:10px solid var(--ink);border-radius:50%;background:rgba(247,246,243,.18);box-shadow:inset 0 0 0 6px var(--amber)}
+#lupa .handle{position:absolute;left:96px;top:96px;width:18px;height:72px;background:var(--ink);border-radius:8px;transform:rotate(-42deg);transform-origin:50% 0}
+
+/* stamp */
+#stamp{position:absolute;left:1580px;top:720px;width:210px;height:210px;border-radius:50%;border:10px solid var(--mont);display:flex;align-items:center;justify-content:center;font:800 26px/1 var(--sans);color:var(--mont);letter-spacing:.04em;transform:rotate(-14deg);z-index:13;background:rgba(247,246,243,.92)}
+#stamp span{border:4px solid var(--mont);border-radius:50%;width:170px;height:170px;display:flex;align-items:center;justify-content:center;text-align:center}
+
+/* onomatopoeia */
+#fxKlap,#fxKlik,#fxBam{position:absolute;z-index:20;pointer-events:none}
+#fxKlap{left:640px;top:400px;width:640px;font-size:180px}
+#fxKlik{left:220px;top:320px;width:520px;font-size:140px}
+#fxBam{left:560px;top:360px;width:800px;font-size:220px}
+
+/* splash / cta */
+#splash{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#burst{position:absolute;left:50%;top:50%;width:980px;height:980px;margin:-490px 0 0 -490px}
+#heroLogo{width:300px;height:300px;z-index:16;position:relative}
+#wordNalozi{z-index:16;font:800 88px var(--sans);letter-spacing:-.03em;margin-top:4px;position:relative}
+#ctaBand{position:absolute;left:0;right:0;bottom:48px;z-index:16;display:flex;flex-direction:column;align-items:center;gap:12px}
+#line{font:700 32px var(--sans);text-align:center;background:var(--paper);border:5px solid var(--ink);padding:12px 28px;white-space:nowrap}
+#url{font:800 40px var(--sans);color:var(--accent);background:var(--paper);border:5px solid var(--ink);padding:10px 24px}
+
+#bug{position:absolute;right:56px;top:44px;width:72px;height:72px;z-index:18}
+#bug img{width:72px;height:72px;display:block}
+
+.hidden-start{opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="64" data-width="1920" data-height="1080">
+  <div id="world" class="clip" data-start="0" data-duration="64" data-track-index="0">
+    <div id="cam">
+      <div id="page">
+        <svg id="dots" viewBox="0 0 1920 1080" aria-hidden="true">
+          <defs>
+            <pattern id="bdMint" width="22" height="22" patternUnits="userSpaceOnUse">
+              <rect width="22" height="22" fill="#F7F6F3"/>
+              <circle class="bd" cx="5.5" cy="5.5" r="5" fill="#7EAEA0"/>
+              <circle class="bd" cx="16.5" cy="16.5" r="5" fill="#7EAEA0"/>
+            </pattern>
+            <pattern id="bdAmber" width="24" height="24" patternUnits="userSpaceOnUse">
+              <rect width="24" height="24" fill="#F7F6F3"/>
+              <circle class="bd" cx="6" cy="6" r="6" fill="#E4D0A0"/>
+              <circle class="bd" cx="18" cy="18" r="6" fill="#E4D0A0"/>
+            </pattern>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#bdMint)"/>
+        </svg>
+        <div class="frame"></div>
+
+        <div id="cap1" class="cap">Ponedjeljak u radionici…</div>
+        <div id="cap2" class="cap">Četiri panela.</div>
+        <div id="capA" class="cap">Šef piše.</div>
+        <div id="capB" class="cap">Majstor vidi.</div>
+        <div id="capC" class="cap">Isti status.</div>
+        <div id="capD" class="cap">Montirano.</div>
+
+        <div id="balloon">
+          <svg viewBox="0 0 820 280" aria-hidden="true">
+            <ellipse cx="410" cy="128" rx="390" ry="118" fill="#F7F6F3" stroke="#1A1C1E" stroke-width="8"/>
+            <path d="M300 230 L220 278 L340 238" fill="#F7F6F3" stroke="#1A1C1E" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M318 232 L328 236" stroke="#F7F6F3" stroke-width="10"/>
+          </svg>
+          <div class="k">KOJI NALOG?!</div>
+        </div>
+
+        <div class="ticket" id="t1">
+          <div class="num">ORD-00001</div>
+          <div class="ttl">Kuhinja po mjeri, Ferhadija</div>
+          <div class="who">Amar Suljić</div>
+          <span class="chip zapr">Zaprimljeno</span>
+        </div>
+        <div class="ticket" id="t2">
+          <div class="num">ORD-00002</div>
+          <div class="ttl">Ormar klizni, Ilidža</div>
+          <div class="who">Emir Kovačević</div>
+          <span class="chip izmj">Izmjera</span><span class="chip hit">Hitno</span>
+        </div>
+        <div class="ticket" id="t3">
+          <div class="num">ORD-00006</div>
+          <div class="ttl">Plakar u hodniku</div>
+          <div class="who">Emir Kovačević</div>
+          <span class="chip mont">Montirano</span>
+        </div>
+        <div class="ticket" id="t4">
+          <div class="num">—</div>
+          <div class="ttl">Bez naslova</div>
+          <div class="who">Tri grupe. Jedan posao.</div>
+        </div>
+
+        <div class="gutter" id="gv"><div class="teeth"></div></div>
+        <div class="gutter" id="gh"><div class="teeth"></div></div>
+
+        <div class="panel" id="pA">
+          <svg class="fill" viewBox="0 0 896 442" aria-hidden="true"><rect width="896" height="442" fill="url(#bdAmber)"/></svg>
+          <div class="ui">
+            <div class="ord">Novi nalog · ORD-00001</div>
+            <div class="lab" style="margin-top:10px">Naslov</div>
+            <div class="fld">Kuhinja po mjeri, Ferhadija</div>
+            <div class="row">
+              <div class="col"><div class="lab">Kupac</div><div class="fld">Amar Suljić</div></div>
+              <div class="col"><div class="lab">Status</div><div class="fld"><span class="chip zapr">Zaprimljeno</span></div></div>
+            </div>
+            <div class="btn" id="btnOpen">Otvori nalog</div>
+          </div>
+        </div>
+        <div class="panel" id="pB">
+          <svg class="fill" viewBox="0 0 896 442" aria-hidden="true"><rect width="896" height="442" fill="url(#bdMint)"/></svg>
+          <div class="ui">
+            <div class="ord">ORD-00001</div>
+            <div class="ttl" style="font:700 28px var(--sans);margin:8px 0 14px">Kuhinja po mjeri, Ferhadija</div>
+            <div class="lab">Zadužen</div>
+            <div class="fld" id="zadField">Emir Kovačević</div>
+            <div class="lab">Status</div>
+            <div class="fld"><span class="chip zapr">Zaprimljeno</span></div>
+          </div>
+        </div>
+        <div class="panel" id="pC">
+          <svg class="fill" viewBox="0 0 896 442" aria-hidden="true"><rect width="896" height="442" fill="url(#bdMint)"/></svg>
+          <div class="ui">
+            <div class="ord">ORD-00002</div>
+            <div class="ttl" style="font:700 28px var(--sans);margin:8px 0 14px">Ormar klizni, Ilidža</div>
+            <div class="lab">Status</div>
+            <div class="fld" id="statusRow"><span class="chip izmj" id="chipIzmj">Izmjera</span><span class="chip hit" id="chipHit">Hitno</span></div>
+            <div class="lab">Zadužen</div>
+            <div class="fld">Emir Kovačević</div>
+          </div>
+        </div>
+        <div class="panel" id="pD">
+          <svg class="fill" viewBox="0 0 896 442" aria-hidden="true"><rect width="896" height="442" fill="url(#bdAmber)"/></svg>
+          <div class="ui">
+            <div class="ord">ORD-00006</div>
+            <div class="ttl" style="font:700 28px var(--sans);margin:8px 0 10px">Plakar u hodniku</div>
+            <div class="row">
+              <div class="col"><div class="lab">Širina</div><div class="fld">140 cm</div></div>
+              <div class="col"><div class="lab">Visina</div><div class="fld">240 cm</div></div>
+              <div class="col"><div class="lab">Dubina</div><div class="fld">60 cm</div></div>
+            </div>
+            <div class="fld"><span class="chip mont">Montirano</span></div>
+          </div>
+        </div>
+
+        <div id="cubeWrap">
+          <div class="cube" id="cube">
+            <i class="f"></i><i class="bk"></i><i class="r"></i><i class="l"></i><i class="u"></i><i class="dn"></i>
+          </div>
+        </div>
+        <div id="zadChip"><b>Zadužen</b>Emir Kovačević</div>
+        <div id="lupa"><div class="glass"></div><div class="handle"></div></div>
+        <div id="stamp"><span>MONTIRANO</span></div>
+
+        <div id="fxKlap" class="fx">KLAP!</div>
+        <div id="fxKlik" class="fx">KLIK!</div>
+        <div id="fxBam" class="fx">BAM!</div>
+
+        <div id="splash">
+          <svg id="burst" viewBox="0 0 980 980" aria-hidden="true">
+            <polygon id="burstPoly" points="490,40 560,310 850,160 680,390 940,490 680,590 850,820 560,670 490,940 420,670 130,820 300,590 40,490 300,390 130,160 420,310" fill="#0F6E56" stroke="#1A1C1E" stroke-width="14" stroke-linejoin="round"/>
+            <polygon points="490,180 535,390 740,280 620,445 850,490 620,535 740,700 535,590 490,800 445,590 240,700 360,535 130,490 360,445 240,280 445,390" fill="#C4A35A" stroke="#1A1C1E" stroke-width="10" stroke-linejoin="round"/>
+          </svg>
+          <img id="heroLogo" src="assets/brand/radninalozi_logo.svg" alt="Radni nalozi" />
+          <div id="wordNalozi">NALOZI</div>
+          <div id="ctaBand">
+            <div id="line">Radni nalog koji vide i majstor i šef.</div>
+            <div id="url">radninalozi.ba</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="bug"><img src="assets/brand/radninalozi_logo.svg" alt="" /></div>
+  </div>
+</div>
+<script>
+(function () {
+  var tl = gsap.timeline({ paused: true });
+
+  gsap.set(["#cap1","#cap2","#capA","#capB","#capC","#capD"], { opacity: 0, y: -24 });
+  gsap.set("#balloon", { scale: 0, transformOrigin: "28% 100%" });
+  gsap.set("#t1", { y: -80, opacity: 0, rotation: -8 });
+  gsap.set("#t2", { y: -80, opacity: 0, rotation: 6 });
+  gsap.set("#t3", { y: -80, opacity: 0, rotation: -4 });
+  gsap.set("#t4", { y: -80, opacity: 0, rotation: 9 });
+  gsap.set("#gv", { scaleY: 0, opacity: 0 });
+  gsap.set("#gh", { scaleX: 0, opacity: 0 });
+  gsap.set(["#pA","#pB","#pC","#pD"], { opacity: 0, scale: 1.08, transformOrigin: "50% 50%" });
+  gsap.set(["#fxKlap","#fxKlik","#fxBam"], { scale: 0, opacity: 0, transformOrigin: "50% 50%" });
+  gsap.set("#cubeWrap", { opacity: 0, scale: 0.6 });
+  gsap.set("#zadChip", { opacity: 0, scale: 0.7 });
+  gsap.set("#lupa", { opacity: 0, y: -40 });
+  gsap.set("#stamp", { opacity: 0, y: -80, scale: 1.2 });
+  gsap.set("#splash", { opacity: 0 });
+  gsap.set("#burst", { scale: 0, rotation: -28, transformOrigin: "50% 50%" });
+  gsap.set("#heroLogo", { scale: 0.72, opacity: 0 });
+  gsap.set("#wordNalozi", { opacity: 0, y: 24 });
+  gsap.set("#ctaBand", { opacity: 0 });
+  gsap.set("#bug", { opacity: 1 });
+  gsap.set("#pA .ui", { opacity: 0, y: 16 });
+  gsap.set("#pB .ui", { opacity: 0 });
+  gsap.set("#pC .ui", { opacity: 0 });
+  gsap.set("#pD .ui", { opacity: 0 });
+
+  function bang(sel, t, peak) {
+    tl.to(sel, { scale: peak || 1.08, opacity: 1, duration: 0.18, ease: "power4.out" }, t);
+    tl.to(sel, { scale: 1, duration: 0.14, ease: "power2.inOut" }, t + 0.18);
+  }
+
+  // HOOK 0–7.5
+  tl.to("#cap1", { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 0.15);
+  tl.to("#t1", { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.55);
+  tl.to("#t4", { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 0.85);
+  tl.to("#t2", { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 1.15);
+  tl.to("#t3", { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 1.45);
+  tl.to("#balloon", { scale: 1, duration: 0.45, ease: "power4.out" }, 1.55);
+  tl.to(".bd", { attr: { r: 6.2 }, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0.8);
+
+  // REVEAL 7.5 — GutterZip slam
+  tl.to("#gv", { scaleY: 1, opacity: 1, duration: 0.38, ease: "power4.out" }, 7.5);
+  tl.to("#gh", { scaleX: 1, opacity: 1, duration: 0.38, ease: "power4.out" }, 7.68);
+  tl.to(["#pA","#pB","#pC","#pD"], { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }, 7.72);
+  tl.to(["#t1","#t2","#t3","#t4","#balloon","#cap1"], { opacity: 0, duration: 0.22, ease: "power2.in" }, 7.7);
+  bang("#fxKlap", 7.85, 1.1);
+  tl.to("#fxKlap", { opacity: 0, scale: 0.88, duration: 0.35, ease: "power2.in" }, 9.15);
+  tl.to("#cap2", { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 9.4);
+  tl.to("#cam", { scale: 1.04, duration: 1.2, ease: "power2.inOut" }, 8.2);
+
+  // PANEL A 14 — Novi nalog
+  tl.to("#cam", { scale: 1.12, x: 70, y: 18, duration: 1.1, ease: "power2.inOut" }, 14.0);
+  tl.to(["#pB","#pC","#pD"], { opacity: 0.42, duration: 0.4, ease: "power2.out" }, 14.0);
+  tl.to("#pA .ui", { opacity: 1, y: 0, duration: 0.55, ease: "power2.inOut" }, 14.3);
+  tl.to("#cap2", { opacity: 0, duration: 0.2 }, 14.1);
+  tl.to("#capA", { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 14.4);
+  bang("#fxKlik", 18.9, 1.08);
+  tl.to("#btnOpen", { scale: 0.94, duration: 0.12, ease: "power2.in" }, 19.05);
+  tl.to("#btnOpen", { scale: 1, duration: 0.16, ease: "power2.out" }, 19.17);
+  tl.to("#fxKlik", { opacity: 0, duration: 0.3, ease: "power2.in" }, 21.4);
+
+  // PANEL B 23 — cube docks as Zadužen
+  tl.to("#cam", { scale: 1.12, x: -70, y: 18, duration: 0.7, ease: "power3.out" }, 23.0);
+  tl.to("#pA", { opacity: 0.42, duration: 0.3 }, 23.0);
+  tl.to("#pB", { opacity: 1, duration: 0.3 }, 23.0);
+  tl.to("#pB .ui", { opacity: 1, duration: 0.3 }, 23.1);
+  tl.to("#capA", { opacity: 0, duration: 0.2 }, 23.0);
+  tl.to("#capB", { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 23.25);
+  tl.to("#cubeWrap", { opacity: 1, scale: 1, duration: 0.28, ease: "power3.out" }, 23.4);
+  tl.to("#cube", { rotationY: 394, rotationX: -22, duration: 1.4, ease: "power2.inOut" }, 23.45);
+  tl.to("#cubeWrap", { scale: 1.12, duration: 0.16, ease: "power4.out" }, 25.1);
+  tl.to("#cubeWrap", { opacity: 0, scale: 0.4, duration: 0.22, ease: "power2.in" }, 25.28);
+  tl.to("#zadChip", { opacity: 1, scale: 1, duration: 0.28, ease: "power3.out" }, 25.35);
+
+  // WHIP to panel C 31
+  tl.to("#cam", { x: 70, y: -36, scale: 1.12, duration: 0.42, ease: "power3.inOut" }, 31.0);
+  tl.to("#pB", { opacity: 0.42, duration: 0.25 }, 31.0);
+  tl.to("#pC", { opacity: 1, duration: 0.25 }, 31.0);
+  tl.to("#pC .ui", { opacity: 1, duration: 0.2 }, 31.05);
+  tl.to("#capB", { opacity: 0, duration: 0.18 }, 31.0);
+  tl.to("#capC", { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 31.2);
+  tl.to("#lupa", { opacity: 1, y: 0, duration: 0.2, ease: "steps(6)" }, 32.1);
+  tl.to("#lupa", { x: 48, y: 16, duration: 1.6, ease: "steps(6)" }, 32.4);
+  tl.to("#chipIzmj", { scale: 1.12, duration: 0.18, ease: "power4.out" }, 34.2);
+  tl.to("#chipIzmj", { scale: 1, duration: 0.2, ease: "power2.inOut" }, 34.4);
+
+  // PANEL D 40.5 — Montirano stamp
+  tl.to("#cam", { x: -70, y: -36, scale: 1.12, duration: 0.7, ease: "power3.inOut" }, 40.5);
+  tl.to("#pC", { opacity: 0.42, duration: 0.3 }, 40.5);
+  tl.to("#pD", { opacity: 1, duration: 0.3 }, 40.5);
+  tl.to("#pD .ui", { opacity: 1, duration: 0.3 }, 40.6);
+  tl.to("#capC", { opacity: 0, duration: 0.18 }, 40.5);
+  tl.to("#capD", { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 40.7);
+  tl.to("#lupa", { opacity: 0, duration: 0.2 }, 40.6);
+  tl.to("#stamp", { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.inOut" }, 41.3);
+  tl.to("#stamp", { y: 10, scale: 0.96, duration: 0.12, ease: "power2.in" }, 41.85);
+  tl.to("#stamp", { y: 0, scale: 1, duration: 0.18, ease: "power2.out" }, 41.97);
+
+  // SPLASH 48.5 — gutters zip into logo
+  tl.to("#cam", { x: 0, y: 0, scale: 1, duration: 0.7, ease: "power3.inOut" }, 48.5);
+  tl.to(["#pA","#pB","#pC","#pD","#zadChip","#stamp","#capD"], { opacity: 0, scale: 0.86, duration: 0.45, ease: "power2.in" }, 48.55);
+  tl.to("#gv", { scaleY: 1.4, scaleX: 8, duration: 0.5, ease: "power4.in" }, 48.7);
+  tl.to("#gh", { scaleX: 1.1, scaleY: 10, duration: 0.5, ease: "power4.in" }, 48.7);
+  tl.to(["#gv","#gh"], { opacity: 0, duration: 0.2 }, 49.15);
+  tl.to("#splash", { opacity: 1, duration: 0.12 }, 49.2);
+  tl.to("#burst", { scale: 1, rotation: 0, duration: 0.5, ease: "power4.out" }, 49.25);
+  bang("#fxBam", 49.35, 1.12);
+  tl.to("#heroLogo", { scale: 1, opacity: 1, duration: 0.45, ease: "power3.out" }, 49.7);
+  tl.to("#fxBam", { opacity: 0, duration: 0.3, ease: "power2.in" }, 51.4);
+  tl.to("#wordNalozi", { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 51.6);
+  tl.to("#bug", { opacity: 0, duration: 0.3 }, 49.4);
+  tl.to("#burst", { opacity: 0.55, duration: 0.6, ease: "sine.inOut" }, 55.4);
+
+  // CTA 56
+  tl.to("#ctaBand", { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 56.1);
+  tl.to("#heroLogo", { scale: 1.06, duration: 2.8, ease: "sine.inOut" }, 58.2);
+  tl.set({}, {}, 64);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+})();
+</script>
+</body>
+</html>
