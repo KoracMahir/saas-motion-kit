@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="bs" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Radni nalozi · Više naloga odjednom</title>
+<script src="assets/js/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 800;font-display:block;
+  src:url("assets/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 800;font-display:block;
+  src:url("assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+:root{
+  --paper:#F7F6F3; --mkt:#F8F9FF; --card:#FAF8F2; --desk:#6B4A2E; --desk2:#4A3220;
+  --ink:#1A1C1E; --ink2:#3F4944; --muted:#5C6B65; --line:#D5D1C8;
+  --accent:#0F6E56; --soft:#E6F2EE; --hit:#B54708; --cream:#F4EBD8;
+  --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--desk2)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:var(--sans);color:var(--ink);background:var(--desk2)}
+.clip{position:absolute;inset:0;overflow:hidden}
+.layer{position:absolute;inset:0}
+#desk{z-index:0;background:
+  radial-gradient(90% 70% at 50% 18%, #8A6240 0%, #5C3E28 55%, #3A2718 100%);
+}
+#desk::after{content:"";position:absolute;inset:0;opacity:.18;background:
+  repeating-linear-gradient(90deg,rgba(26,28,30,.12) 0 2px,transparent 2px 46px)}
+#logoLock{position:absolute;z-index:90;left:40px;top:28px;width:72px;height:72px;filter:none}
+#logoLock img{width:72px;height:72px;display:block}
+.word{font-weight:800;letter-spacing:.01em;line-height:.95;color:var(--paper)}
+.kicker{font-weight:700;letter-spacing:.14em;font-size:18px;color:var(--accent)}
+
+/* tickets */
+.ticket{position:absolute;width:280px;height:160px;background:var(--cream);border:3px solid var(--ink);
+  box-shadow:8px 10px 0 rgba(26,28,30,.18);padding:16px 18px;transform-origin:center}
+.ticket b{display:block;font-size:22px;font-weight:800}
+.ticket span{display:block;margin-top:8px;font-size:15px;color:var(--ink2);font-weight:600}
+.ticket i{display:block;margin-top:18px;font-style:normal;font-size:13px;font-weight:700;color:var(--hit)}
+
+/* comic */
+.hatch{position:absolute;inset:0;opacity:.22;background:
+  repeating-linear-gradient(-28deg,transparent 0 7px,rgba(26,28,30,.55) 7px 8px)}
+.scrap{position:absolute;width:320px;height:180px;background:var(--paper);border:4px solid var(--ink);
+  padding:18px 20px;box-shadow:10px 12px 0 rgba(26,28,30,.2)}
+.scrap b{font-size:28px}
+
+/* book + table */
+#book{position:absolute;left:160px;top:150px;width:1600px;height:800px;perspective:1600px}
+.page{position:absolute;top:0;bottom:40px;background:var(--cream);border:3px solid var(--ink);
+  box-shadow:0 18px 0 rgba(26,28,30,.16)}
+.page.L{left:0;width:48%;transform-origin:100% 50%;border-radius:10px 0 0 10px}
+.page.R{right:0;width:48%;transform-origin:0 50%;border-radius:0 10px 10px 0}
+.gutter{position:absolute;left:48%;top:0;bottom:40px;width:4%;background:linear-gradient(90deg,#C9B89A,#E8DCC4 40%,#C9B89A)}
+.shell{position:absolute;left:40px;top:36px;right:36px;bottom:48px;background:var(--mkt);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.side{position:absolute;left:0;top:0;bottom:0;width:170px;background:#EEF1F8;border-right:1px solid var(--line);padding:18px 12px}
+.side .co{font-size:12px;color:var(--muted);margin-top:4px}
+.nav{margin-top:22px}
+.nav div{padding:7px 8px;border-radius:7px;font-size:13px;color:var(--ink2)}
+.nav .on{background:var(--soft);color:var(--accent);font-weight:700}
+.main{position:absolute;left:170px;top:0;right:0;bottom:0;padding:20px 24px}
+.crumb{font-size:12px;color:var(--muted);margin-bottom:6px}
+h1.title{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.tbl{margin-top:14px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.tr{display:grid;grid-template-columns:140px 1.4fr 1fr 1fr 1.1fr;padding:9px 12px;font-size:13px;border-bottom:1px solid var(--line);align-items:center}
+.tr.head{font-size:11px;color:var(--muted);background:#EFEDE6;font-weight:700}
+.stchip{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12px}
+.stchip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hitlab{margin-left:8px;color:var(--hit);font-weight:800;font-size:11px}
+
+/* cards */
+#fan{position:absolute;left:0;top:0;width:1920px;height:1080px;perspective:1400px}
+.ocard{position:absolute;width:420px;height:248px;left:750px;top:430px;background:var(--card);
+  border:3px solid var(--ink);border-radius:16px;padding:20px 22px;transform-origin:50% 100%;
+  box-shadow:0 22px 0 rgba(26,28,30,.14);backface-visibility:hidden}
+.ocard .onum{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.ocard .otitle{font-size:26px;font-weight:800;margin-top:8px;letter-spacing:-.02em;line-height:1.15}
+.ocard .ometa{font-size:15px;color:var(--ink2);margin-top:8px;font-weight:600}
+.ochips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ochips span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;background:var(--paper)}
+.ochips .st{background:var(--soft);color:var(--accent);border-color:#C5DDD5}
+.ochips .hit{background:#F8E8D8;color:var(--hit);border-color:#E4C3A0}
+.foot{position:absolute;left:50%;bottom:-14px;width:70px;height:18px;margin-left:-35px;background:rgba(60,40,20,.28);transform:skewX(-28deg);border-radius:2px}
+
+/* lupa */
+.lupa-wrap{position:absolute;width:280px;height:340px}
+.lupa{width:220px;height:220px;border-radius:50%;border:16px solid #5C6570;
+  box-shadow:inset 0 0 0 5px #8A9298, 10px 14px 0 rgba(26,28,30,.16);background:rgba(248,249,255,.16)}
+.handle{position:absolute;width:24px;height:110px;background:#5C6570;border-radius:10px;transform:rotate(-38deg);top:186px;left:168px}
+
+/* chips bar / filter */
+.chipbar{position:absolute;left:280px;top:118px;display:flex;gap:10px}
+.mchip{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:800;font-size:16px}
+.mchip.on{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.filterpill{position:absolute;left:280px;top:118px;background:var(--paper);border:3px solid var(--hit);border-radius:12px;
+  padding:10px 18px;font-weight:800;font-size:20px;color:var(--hit);display:flex;align-items:center;gap:10px}
+.box{width:22px;height:22px;border:3px solid var(--hit);border-radius:4px;background:var(--paper);position:relative}
+.box i{position:absolute;left:4px;top:0;width:8px;height:14px;border-right:3px solid var(--hit);border-bottom:3px solid var(--hit);transform:rotate(40deg);opacity:0}
+
+/* seats */
+.phone{position:absolute;width:300px;height:600px;border-radius:38px;background:#2A2E2C;border:8px solid var(--ink);overflow:hidden;box-shadow:0 18px 40px rgba(26,28,30,.28)}
+.phone .notch{position:absolute;left:100px;top:10px;width:100px;height:16px;background:var(--ink);border-radius:10px;z-index:2}
+.phone .screen{position:absolute;inset:14px 10px 10px;background:#EEF1EA;border-radius:26px;overflow:hidden;padding:16px 12px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px}
+.pcard b{display:block;font-size:13px}
+.pcard span{font-size:11px;color:var(--ink2)}
+.webmini{position:absolute;width:920px;height:620px;background:var(--mkt);border:2px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 0 rgba(26,28,30,.12)}
+
+/* cta */
+#cta-logo{width:220px;height:220px;filter:none}
+.cta-url{font-weight:700;font-size:28px;color:var(--ink2);letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="64" data-width="1920" data-height="1080">
+  <div id="desk" class="layer clip" data-start="0" data-duration="64" data-track-index="0"></div>
+  <div id="logoLock" class="clip" data-start="0" data-duration="64" data-track-index="1">
+    <img src="assets/brand/radninalozi_logo.svg" alt="Radni nalozi" />
+  </div>
+
+  <!-- 1 HOOK -->
+  <section id="s-hook" class="clip" data-start="0" data-duration="6.4" data-track-index="2">
+    <div class="ticket" id="t0" style="left:180px;top:260px;transform:rotate(-14deg)"><b>RN-26-014</b><span>Kuhinja Ferhadija</span><i>Hitno</i></div>
+    <div class="ticket" id="t1" style="left:520px;top:210px;transform:rotate(8deg)"><b>RN-26-018</b><span>Šank i police kafića</span><i>Hitno</i></div>
+    <div class="ticket" id="t2" style="left:860px;top:300px;transform:rotate(-6deg)"><b>RN-26-016</b><span>Radni pult ordinacije</span></div>
+    <div class="ticket" id="t3" style="left:1180px;top:190px;transform:rotate(16deg)"><b>RN-26-017</b><span>Plakar u hodniku</span></div>
+    <div class="ticket" id="t4" style="left:700px;top:520px;transform:rotate(-10deg)"><b>RN-26-015</b><span>Klizni ormar</span></div>
+    <div class="ticket" id="t5" style="left:1080px;top:560px;transform:rotate(7deg)"><b>RN-26-019</b><span>Kuhinja novogradnja</span><i>Hitno</i></div>
+    <div class="word" id="hook-type" style="position:absolute;left:80px;top:70px;font-size:72px">PUNO POSLOVA</div>
+  </section>
+
+  <!-- 2 COMIC -->
+  <section id="s-comic" class="clip" data-start="5.7" data-duration="6.2" data-track-index="3">
+    <div class="hatch"></div>
+    <div class="scrap" id="sc0" style="left:240px;top:280px;transform:rotate(-8deg)"><b>Viber</b><span style="display:block;margin-top:10px;font-weight:600;color:var(--ink2)">nije nalog</span></div>
+    <div class="scrap" id="sc1" style="left:780px;top:240px;transform:rotate(4deg)"><b>Papir 2</b><span style="display:block;margin-top:10px;font-weight:600;color:var(--ink2)">druga lista</span></div>
+    <div class="scrap" id="sc2" style="left:1280px;top:320px;transform:rotate(10deg)"><b>Papir 3</b><span style="display:block;margin-top:10px;font-weight:600;color:var(--ink2)">šta je hitno?</span></div>
+    <div class="word" id="comic-type" style="position:absolute;left:80px;top:70px;font-size:72px;color:var(--paper)">RAZBACANO</div>
+  </section>
+
+  <!-- 3 TABLE -->
+  <section id="s-table" class="clip" data-start="11.2" data-duration="8.2" data-track-index="4">
+    <div id="book">
+      <div class="page L" id="pageL"></div>
+      <div class="gutter"></div>
+      <div class="page R" id="pageR">
+        <div class="shell">
+          <div class="side">
+            <img src="assets/brand/radninalozi_logo.svg" alt="" width="44" height="44" />
+            <div class="co">Stolarija Hadžić</div>
+            <div class="nav">
+              <div>Početna</div>
+              <div class="on">Nalozi</div>
+              <div>Novi nalog</div>
+            </div>
+          </div>
+          <div class="main">
+            <div class="crumb">Početna / Nalozi</div>
+            <h1 class="title">Nalozi</h1>
+            <div class="tbl">
+              <div class="tr head"><span>Broj</span><span>Naslov</span><span>Kupac</span><span>Zadužen</span><span>Status</span></div>
+              <div class="tr" id="r0"><span>RN-26-014</span><span>Kuhinja Ferhadija</span><span>Amar Suljić</span><span>Haris Begić</span><span class="stchip">Izrada<span class="hitlab">Hitno</span></span></div>
+              <div class="tr" id="r1"><span>RN-26-015</span><span>Klizni ormar dnevni boravak</span><span>Dino Hadžiahmetović</span><span>Emir Kovačević</span><span class="stchip">Spremno za montažu</span></div>
+              <div class="tr" id="r2"><span>RN-26-016</span><span>Radni pult ordinacije</span><span>Nedim Kovač</span><span>Haris Begić</span><span class="stchip">U pripremi</span></div>
+              <div class="tr" id="r3"><span>RN-26-017</span><span>Plakar u hodniku</span><span>Senad Begić</span><span>Emir Kovačević</span><span class="stchip">Izmjera</span></div>
+              <div class="tr" id="r4"><span>RN-26-018</span><span>Šank i police kafića</span><span>Edin Muftić</span><span>Kenan Delić</span><span class="stchip">Zaprimljeno<span class="hitlab">Hitno</span></span></div>
+              <div class="tr" id="r5"><span>RN-26-019</span><span>Kuhinja novogradnja</span><span>Eldar Pašić</span><span>Emir Kovačević</span><span class="stchip">Spremno za montažu<span class="hitlab">Hitno</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="word" id="table-type" style="position:absolute;left:80px;top:70px;font-size:64px;color:var(--paper)">NALOZI</div>
+  </section>
+
+  <!-- 4–6 FAN -->
+  <section id="s-fan" class="clip" data-start="17.6" data-duration="39" data-track-index="5">
+    <div id="fan">
+      <article class="ocard" id="c0" data-hitno="1" data-status="izrada">
+        <div class="onum">RN-26-014</div>
+        <div class="otitle">Kuhinja Ferhadija</div>
+        <div class="ometa">Amar Suljić · Zadužen Haris Begić</div>
+        <div class="ochips"><span class="st">Izrada</span><span class="hit">Hitno</span></div>
+        <div class="foot"></div>
+      </article>
+      <article class="ocard" id="c1" data-hitno="0" data-status="spremno">
+        <div class="onum">RN-26-015</div>
+        <div class="otitle">Klizni ormar</div>
+        <div class="ometa">Dino Hadžiahmetović · Zadužen Emir Kovačević</div>
+        <div class="ochips"><span class="st">Spremno za montažu</span></div>
+        <div class="foot"></div>
+      </article>
+      <article class="ocard" id="c2" data-hitno="0" data-status="priprema">
+        <div class="onum">RN-26-016</div>
+        <div class="otitle">Radni pult ordinacije</div>
+        <div class="ometa">Nedim Kovač · Zadužen Haris Begić</div>
+        <div class="ochips"><span class="st">U pripremi</span></div>
+        <div class="foot"></div>
+      </article>
+      <article class="ocard" id="c3" data-hitno="0" data-status="izmjera">
+        <div class="onum">RN-26-017</div>
+        <div class="otitle">Plakar u hodniku</div>
+        <div class="ometa">Senad Begić · Zadužen Emir Kovačević</div>
+        <div class="ochips"><span class="st">Izmjera</span></div>
+        <div class="foot"></div>
+      </article>
+      <article class="ocard" id="c4" data-hitno="1" data-status="zaprimljeno">
+        <div class="onum">RN-26-018</div>
+        <div class="otitle">Šank i police kafića</div>
+        <div class="ometa">Edin Muftić · Zadužen Kenan Delić</div>
+        <div class="ochips"><span class="st">Zaprimljeno</span><span class="hit">Hitno</span></div>
+        <div class="foot"></div>
+      </article>
+      <article class="ocard" id="c5" data-hitno="1" data-status="spremno">
+        <div class="onum">RN-26-019</div>
+        <div class="otitle">Kuhinja novogradnja</div>
+        <div class="ometa">Eldar Pašić · Zadužen Emir Kovačević</div>
+        <div class="ochips"><span class="st">Spremno za montažu</span><span class="hit">Hitno</span></div>
+        <div class="foot"></div>
+      </article>
+    </div>
+    <div class="filterpill" id="hitno-pill"><div class="box" id="hitno-box"><i id="hitno-check"></i></div>Samo hitni</div>
+    <div class="lupa-wrap" id="lupa-wrap">
+      <div class="lupa"></div>
+      <div class="handle"></div>
+    </div>
+    <div class="chipbar" id="chipbar">
+      <div class="mchip" id="ch-svi">Svi</div>
+      <div class="mchip">Izrada</div>
+      <div class="mchip" id="ch-spremno">Spremno za montažu</div>
+      <div class="mchip">Izmjera</div>
+    </div>
+    <div class="word" id="hitno-type" style="position:absolute;left:80px;top:70px;font-size:64px;color:var(--paper)">HITNO</div>
+    <div class="word" id="spremno-type" style="position:absolute;left:80px;top:70px;font-size:64px;color:var(--paper)">SPREMNO</div>
+  </section>
+
+  <!-- 7 SEATS -->
+  <section id="s-seats" class="clip" data-start="43.6" data-duration="7.4" data-track-index="6">
+    <div class="webmini" id="webmini" style="left:120px;top:200px">
+      <div style="padding:18px 22px 10px;font-weight:800;font-size:22px">Nalozi</div>
+      <div class="tbl" style="margin:0 18px 18px;border-radius:8px">
+        <div class="tr head"><span>Broj</span><span>Naslov</span><span>Kupac</span><span>Zadužen</span><span>Status</span></div>
+        <div class="tr"><span>RN-26-014</span><span>Kuhinja Ferhadija</span><span>Amar Suljić</span><span>Haris Begić</span><span class="stchip">Izrada<span class="hitlab">Hitno</span></span></div>
+        <div class="tr"><span>RN-26-015</span><span>Klizni ormar</span><span>Dino Hadžiahmetović</span><span>Emir Kovačević</span><span class="stchip">Spremno za montažu</span></div>
+        <div class="tr"><span>RN-26-016</span><span>Radni pult ordinacije</span><span>Nedim Kovač</span><span>Haris Begić</span><span class="stchip">U pripremi</span></div>
+        <div class="tr"><span>RN-26-017</span><span>Plakar u hodniku</span><span>Senad Begić</span><span>Emir Kovačević</span><span class="stchip">Izmjera</span></div>
+        <div class="tr"><span>RN-26-018</span><span>Šank i police kafića</span><span>Edin Muftić</span><span>Kenan Delić</span><span class="stchip">Zaprimljeno<span class="hitlab">Hitno</span></span></div>
+        <div class="tr"><span>RN-26-019</span><span>Kuhinja novogradnja</span><span>Eldar Pašić</span><span>Emir Kovačević</span><span class="stchip">Spremno za montažu<span class="hitlab">Hitno</span></span></div>
+      </div>
+    </div>
+    <div class="phone" id="phone" style="left:1180px;top:220px">
+      <div class="notch"></div>
+      <div class="screen">
+        <div style="font-weight:800;font-size:16px">Nalozi</div>
+        <div class="pcard"><b>Kuhinja Ferhadija</b><span>RN-26-014 · Izrada · Hitno</span></div>
+        <div class="pcard"><b>Klizni ormar</b><span>RN-26-015 · Spremno za montažu</span></div>
+        <div class="pcard"><b>Radni pult ordinacije</b><span>RN-26-016 · U pripremi</span></div>
+        <div class="pcard"><b>Plakar u hodniku</b><span>RN-26-017 · Izmjera</span></div>
+        <div class="pcard"><b>Šank i police kafića</b><span>RN-26-018 · Zaprimljeno · Hitno</span></div>
+        <div class="pcard"><b>Kuhinja novogradnja</b><span>RN-26-019 · Spremno · Hitno</span></div>
+      </div>
+    </div>
+    <div class="word" id="seats-type" style="position:absolute;left:80px;top:70px;font-size:64px;color:var(--paper)">ISTA LISTA</div>
+  </section>
+
+  <!-- 8 OPEN -->
+  <section id="s-open" class="clip" data-start="50.2" data-duration="7.2" data-track-index="7">
+    <div class="word" id="open-type" style="position:absolute;left:80px;top:70px;font-size:64px;color:var(--paper)">OTVORENI</div>
+    <div id="open-fan"></div>
+  </section>
+
+  <!-- 9 CTA -->
+  <section id="s-cta" class="clip" data-start="56.6" data-duration="7.4" data-track-index="8">
+    <div style="position:absolute;inset:0;background:var(--paper)"></div>
+    <img id="cta-logo" src="assets/brand/radninalozi_logo.svg" alt="Radni nalozi" style="position:absolute;left:850px;top:210px;filter:none" />
+    <div class="word" id="cta-title" style="position:absolute;left:0;right:0;top:470px;text-align:center;font-size:64px;color:var(--ink)">SVE NA JEDNOM MJEŠTU</div>
+    <div class="cta-url" id="cta-url" style="position:absolute;left:0;right:0;top:560px;text-align:center">radninalozi.ba</div>
+  </section>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const DURATION = 64;
+const R = [-48, -29, -10, 10, 29, 48];
+const X = [-240, -145, -50, 50, 145, 240];
+const HIT = [true, false, false, false, true, true];
+const SPREMNO = [false, true, false, false, false, true];
+
+const tl = gsap.timeline({ paused: true });
+
+gsap.set("#s-hook", { opacity: 1, x: 0 });
+gsap.set("#s-comic", { opacity: 0, x: 80 });
+gsap.set("#s-table", { opacity: 0 });
+gsap.set("#s-fan", { opacity: 0 });
+gsap.set("#s-seats", { opacity: 0, x: 60 });
+gsap.set("#s-open", { opacity: 0 });
+gsap.set("#s-cta", { opacity: 0 });
+gsap.set("#hook-type", { opacity: 0, y: 40 });
+gsap.set("#comic-type", { opacity: 0, y: 30 });
+gsap.set("#table-type", { opacity: 0, y: 24 });
+gsap.set("#hitno-type", { opacity: 0 });
+gsap.set("#spremno-type", { opacity: 0 });
+gsap.set("#seats-type", { opacity: 0, y: 20 });
+gsap.set("#open-type", { opacity: 0, y: 16 });
+gsap.set("#cta-title", { opacity: 0, y: 18 });
+gsap.set("#cta-url", { opacity: 0 });
+gsap.set("#cta-logo", { scale: 0.86, transformOrigin: "50% 50%" });
+gsap.set("#hitno-pill", { opacity: 0, y: -12 });
+gsap.set("#hitno-check", { opacity: 0 });
+gsap.set("#chipbar", { opacity: 0, y: 16 });
+gsap.set("#lupa-wrap", { opacity: 0, scale: 0.4, x: 820, y: 280, transformOrigin: "50% 50%" });
+gsap.set("#pageL", { rotateY: 18 });
+gsap.set("#pageR", { rotateY: -18 });
+gsap.set("#logoLock", { scale: 1, transformOrigin: "0% 0%" });
+
+for (let i = 0; i < 6; i++) {
+  gsap.set("#t" + i, { opacity: 0, x: -80 });
+  gsap.set("#c" + i, {
+    opacity: 0,
+    rotation: 0,
+    rotateX: 70,
+    x: 0,
+    y: 90,
+    scale: 0.55,
+    transformOrigin: "50% 100%"
+  });
+}
+gsap.set("#sc0", { opacity: 0, x: 80 });
+gsap.set("#sc1", { opacity: 0, x: 80 });
+gsap.set("#sc2", { opacity: 0, x: 80 });
+
+/* 1 hook */
+tl.to("#hook-type", { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 0.12);
+for (let i = 0; i < 6; i++) {
+  tl.to("#t" + i, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.18 + i * 0.12);
+}
+tl.to("#s-hook", { x: 0, duration: 0.4 }, 2.05); /* freeze */
+tl.to("#s-hook", { x: -420, opacity: 0, duration: 0.55, ease: "power3.in" }, 5.7);
+
+/* 2 comic */
+tl.to("#s-comic", { opacity: 1, x: 0, duration: 0.55, ease: "power2.in" }, 5.85);
+tl.to("#comic-type", { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 6.1);
+tl.to("#sc0", { opacity: 1, x: 0, duration: 0.35, ease: "power2.in" }, 6.3);
+tl.to("#sc1", { opacity: 1, x: 0, duration: 0.35, ease: "power2.in" }, 6.55);
+tl.to("#sc2", { opacity: 1, x: 0, duration: 0.35, ease: "power2.in" }, 6.8);
+tl.to("#s-comic", { rotateX: -88, opacity: 0, duration: 0.7, ease: "power2.in", transformOrigin: "50% 100%" }, 10.9);
+
+/* 3 table / book */
+tl.to("#s-table", { opacity: 1, duration: 0.45, ease: "power3.out" }, 11.4);
+tl.to("#pageL", { rotateY: 0, duration: 0.9, ease: "power3.out" }, 11.5);
+tl.to("#pageR", { rotateY: 0, duration: 0.9, ease: "power3.out" }, 11.5);
+tl.to("#table-type", { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 11.8);
+tl.to("#s-table", { opacity: 0, duration: 0.5, ease: "power2.in" }, 17.7);
+
+/* 4 fan */
+tl.to("#s-fan", { opacity: 1, duration: 0.35, ease: "power2.out" }, 17.85);
+tl.to("#table-type", { opacity: 0, duration: 0.25 }, 18.0);
+for (let i = 0; i < 6; i++) {
+  tl.to("#c" + i, {
+    opacity: 1,
+    rotation: R[i],
+    rotateX: 8,
+    x: X[i],
+    y: -10,
+    scale: 1,
+    duration: 0.95,
+    ease: "power2.inOut"
+  }, 18.15 + i * 0.12);
+}
+
+/* 5 hitno */
+tl.to("#hitno-type", { opacity: 1, duration: 0.35, ease: "sine.inOut" }, 30.1);
+tl.to("#lupa-wrap", { opacity: 1, scale: 1, duration: 0.55, ease: "sine.inOut" }, 30.2);
+tl.to("#lupa-wrap", { x: 760, y: 430, duration: 1.6, ease: "sine.inOut" }, 30.6);
+tl.to("#hitno-pill", { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 31.4);
+tl.to("#hitno-check", { opacity: 1, duration: 0.12, ease: "power2.out" }, 31.8);
+for (let i = 0; i < 6; i++) {
+  if (!HIT[i]) {
+    tl.to("#c" + i, { opacity: 0, y: 80, rotation: 0, scale: 0.4, duration: 0.55, ease: "power2.in" }, 32.1 + i * 0.04);
+  } else {
+    const hx = i === 0 ? -160 : i === 4 ? 0 : 160;
+    const hr = i === 0 ? -18 : i === 4 ? 0 : 18;
+    tl.to("#c" + i, { rotation: hr, x: hx, duration: 0.55, ease: "power2.out" }, 32.2);
+  }
+}
+tl.to("#lupa-wrap", { opacity: 0, duration: 0.3 }, 36.2);
+tl.to("#hitno-pill", { opacity: 0, duration: 0.25 }, 36.5);
+tl.to("#hitno-type", { opacity: 0, duration: 0.25 }, 36.6);
+
+/* 6 status — restore then Spremno */
+for (let i = 0; i < 6; i++) {
+  tl.to("#c" + i, {
+    opacity: 1,
+    rotation: R[i],
+    x: X[i],
+    y: -10,
+    scale: 1,
+    duration: 0.45,
+    ease: "power2.out"
+  }, 37.05 + i * 0.03);
+}
+tl.to("#chipbar", { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 37.2);
+tl.to("#spremno-type", { opacity: 1, duration: 0.3 }, 37.5);
+tl.to("#ch-spremno", { backgroundColor: "#0F6E56", color: "#F7F6F3", borderColor: "#0F6E56", duration: 0.18, ease: "power2.out" }, 38.2);
+for (let i = 0; i < 6; i++) {
+  if (!SPREMNO[i]) {
+    tl.to("#c" + i, { opacity: 0, y: 80, scale: 0.4, rotation: 0, duration: 0.4, ease: "steps(6)" }, 38.35);
+  } else {
+    tl.to("#c" + i, { rotation: i === 1 ? -16 : 16, x: i === 1 ? -120 : 120, duration: 0.4, ease: "power2.out" }, 38.4);
+  }
+}
+tl.to("#s-fan", { opacity: 0, duration: 0.4, ease: "power2.in" }, 43.7);
+tl.to("#chipbar", { opacity: 0, duration: 0.2 }, 43.6);
+tl.to("#spremno-type", { opacity: 0, duration: 0.2 }, 43.6);
+
+/* 7 seats */
+tl.to("#s-seats", { opacity: 1, x: 0, duration: 0.55, ease: "power4.out" }, 43.9);
+tl.to("#seats-type", { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 44.2);
+tl.to("#s-seats", { opacity: 0, duration: 0.4, ease: "power2.in" }, 50.2);
+
+/* 8 open — reuse fan cards by cloning visibility: show s-fan again with all six */
+tl.to("#s-fan", { opacity: 1, duration: 0.4, ease: "power1.out" }, 50.35);
+for (let i = 0; i < 6; i++) {
+  tl.to("#c" + i, {
+    opacity: 1,
+    rotation: R[i],
+    x: X[i],
+    y: -10,
+    scale: 1,
+    duration: 0.5,
+    ease: "power1.out"
+  }, 50.4 + i * 0.05);
+}
+tl.to("#open-type", { opacity: 1, y: 0, duration: 0.4, ease: "power1.out" }, 50.6);
+tl.to("#s-fan", { opacity: 0, duration: 0.45, ease: "power2.in" }, 56.5);
+tl.to("#s-open", { opacity: 1, duration: 0.2 }, 50.35);
+tl.to("#s-open", { opacity: 0, duration: 0.35 }, 56.5);
+
+/* 9 cta */
+tl.to("#s-cta", { opacity: 1, duration: 0.5, ease: "expo.out" }, 56.7);
+tl.to("#cta-logo", { scale: 1, duration: 0.7, ease: "expo.out" }, 56.85);
+tl.to("#cta-title", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 57.3);
+tl.to("#cta-url", { opacity: 1, duration: 0.4, ease: "power2.out" }, 57.8);
+tl.to("#logoLock", { opacity: 0, duration: 0.3 }, 56.8);
+tl.to({}, { duration: 0.01 }, 64);
+
+window.__timelines["main"] = tl;
+window.__seek = function (t) { tl.seek(t, false); };
+
+function boot(t) {
+  tl.seek(t, false);
+}
+document.fonts.ready.then(function () {
+  const params = new URLSearchParams(location.search);
+  const still = params.get("t");
+  if (still != null) {
+    boot(parseFloat(still));
+  } else if (params.get("play") === "1") {
+    let start = null;
+    function loop(now) {
+      if (start == null) start = now;
+      boot(((now - start) / 1000) % DURATION);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  } else {
+    boot(0);
+  }
+  window.__ready = true;
+});
+</script>
+</body>
+</html>
