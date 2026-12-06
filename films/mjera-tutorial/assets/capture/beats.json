@@ -1,0 +1,109 @@
+{
+  "recordedAt": "2026-12-06T15:44:33.722Z",
+  "viewport": {
+    "width": 1440,
+    "height": 1080
+  },
+  "order": {
+    "title": "Tri kuhinje za apartmane",
+    "preferred": false
+  },
+  "preferredTitleExisted": false,
+  "from": "180 cm",
+  "to": "185 cm",
+  "shownAfterSave": "185 cm",
+  "beats": [
+    {
+      "t": 0.841,
+      "event": "list-ready",
+      "title": "Tri kuhinje za apartmane"
+    },
+    {
+      "t": 3.809,
+      "event": "click-search"
+    },
+    {
+      "t": 5.769,
+      "event": "typed-search",
+      "title": "Tri kuhinje za apartmane"
+    },
+    {
+      "t": 6.326,
+      "event": "click-trazi"
+    },
+    {
+      "t": 7.755,
+      "event": "row-visible",
+      "box": {
+        "x": 421,
+        "y": 184,
+        "w": 222,
+        "h": 20
+      }
+    },
+    {
+      "t": 9.512,
+      "event": "click-order"
+    },
+    {
+      "t": 10.809,
+      "event": "detail-ready"
+    },
+    {
+      "t": 13.74,
+      "event": "sirina-in-view",
+      "value": "180 cm",
+      "box": {
+        "x": 1129,
+        "y": 431,
+        "w": 263,
+        "h": 44
+      },
+      "saveBox": {
+        "x": 305,
+        "y": 965,
+        "w": 140,
+        "h": 44
+      }
+    },
+    {
+      "t": 14.291,
+      "event": "click-sirina"
+    },
+    {
+      "t": 15.395,
+      "event": "typed-185",
+      "value": "185 cm",
+      "box": {
+        "x": 1129,
+        "y": 431,
+        "w": 263,
+        "h": 44
+      }
+    },
+    {
+      "t": 17.896,
+      "event": "click-save"
+    },
+    {
+      "t": 20.282,
+      "event": "result",
+      "value": "185 cm",
+      "box": {
+        "x": 1129,
+        "y": 431,
+        "w": 263,
+        "h": 44
+      }
+    },
+    {
+      "t": 23.482,
+      "event": "hold-end"
+    }
+  ],
+  "files": {
+    "webm": "/agent/repos/saas-motion-kit/films/mjera-capture/raw/mjera-flow.webm",
+    "mp4": "/agent/repos/saas-motion-kit/films/mjera-capture/raw/mjera-flow.mp4",
+    "afterSavePng": "/agent/repos/saas-motion-kit/films/mjera-capture/raw/after-save.png"
+  }
+}

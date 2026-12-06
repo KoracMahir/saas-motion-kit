@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Radni nalozi · mjera tutorijal</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" integrity="sha384-sG0Hv1tP1lZCk9KQmrIbY/XNwi+OY84GQqhMscbnsoBFqAz8KNCil1kvfL3Hbbk2" crossorigin="anonymous"></script>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-ext-400.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-ext-600.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-ext-700.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-800.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:block;src:url("assets/fonts/plus-jakarta-sans-latin-ext-800.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:block;src:url("assets/fonts/source-sans-3-latin-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:block;src:url("assets/fonts/source-sans-3-latin-ext-600.woff2") format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+
+:root{--ink:#1A1C1E;--paper:#F7F6F3;--linen:#E7D9C4;--accent:#0F6E56;--sans:"Plus Jakarta Sans",system-ui,sans-serif;--ui:"Source Sans 3",system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#F7F6F3}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:var(--sans);color:var(--ink)}
+.clip{position:absolute;inset:0;overflow:hidden}
+.plate{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F7F6F3}
+.cover{object-fit:cover}
+
+#title{background:#F7F6F3}
+#tKicker{position:absolute;left:120px;top:360px;font:700 22px var(--sans);letter-spacing:.18em;color:#0F6E56}
+#tH{position:absolute;left:120px;top:420px;font:800 84px/1.02 var(--sans);letter-spacing:-.03em}
+#tSub{position:absolute;left:120px;top:720px;font:600 32px var(--sans);color:#3F4944}
+
+#vList{background:#1A1C1E}
+#vField{object-position:88% 42%;background:#1A1C1E}
+#holdSave{object-position:88% 42%;background:#1A1C1E}
+
+#caps{pointer-events:none}
+.chip{position:absolute;bottom:48px;font:700 22px var(--sans);padding:12px 20px;border-radius:100px;background:#F7F6F3;color:#1A1C1E;border:1.5px solid rgba(26,28,30,.12)}
+#ch1{left:64px} #ch2{left:220px} #ch3{left:380px} #ch4{left:64px} #ch5{left:220px}
+.chip.on{background:#0F6E56;color:#F7F6F3;border-color:#0F6E56}
+
+#pin{position:absolute;left:1848px;top:348px;width:28px;height:28px;border-radius:50% 50% 50% 0;background:#0F6E56;transform:rotate(-45deg);box-shadow:0 8px 18px rgba(15,110,86,.35)}
+#ring{position:absolute;left:1568px;top:358px;width:330px;height:92px;border:4px solid #0F6E56;border-radius:12px;box-shadow:0 0 0 10px rgba(15,110,86,.16)}
+
+#result{background:#E7D9C4}
+#fieldCard{position:absolute;left:430px;top:280px;width:1060px;padding:32px 36px 40px;background:#F7F6F3;border:1px solid rgba(63,73,68,.18);border-radius:12px;box-shadow:0 28px 70px rgba(26,28,30,.14)}
+#fieldCard .lab{font:600 28px var(--ui);color:#3F4944;margin-bottom:12px}
+#fieldCard .inp{height:96px;border:1.5px solid rgba(63,73,68,.28);border-radius:8px;display:flex;align-items:center;padding:0 24px;font:600 48px var(--ui)}
+#saved{position:absolute;left:430px;top:540px;font:700 28px var(--sans);color:#0F6E56}
+
+#cta{background:#F7F6F3}
+#ctaLogo{position:absolute;left:820px;top:280px;width:280px;height:280px}
+#ctaLine{position:absolute;left:120px;right:120px;top:620px;text-align:center;font:700 48px var(--sans)}
+#ctaUrl{position:absolute;left:120px;right:120px;top:700px;text-align:center;font:800 56px var(--sans);color:#0F6E56}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="42" data-width="1920" data-height="1080">
+  <div id="title" class="clip" data-start="0" data-duration="4.2" data-track-index="0">
+    <div id="tKicker">TUTORIJAL</div>
+    <div id="tH">Kako izmijeniti mjeru<br>na nalogu</div>
+    <div id="tSub">Nalozi · Traži · Širina · Sačuvaj izmjene</div>
+  </div>
+
+  <video id="vList" class="clip plate" src="assets/capture/mjera-flow.mp4" muted playsinline data-media-start="0.84" data-start="4" data-duration="11.5" data-track-index="1"></video>
+  <video id="vField" class="clip plate cover" src="assets/capture/mjera-flow.mp4" muted playsinline data-media-start="13.74" data-start="15.5" data-duration="9.7" data-track-index="2"></video>
+  <img id="holdSave" class="clip plate cover" src="assets/stills/after-save.png" alt="" data-start="25.2" data-duration="7.8" data-track-index="3" />
+
+  <div id="capsA" class="clip" data-start="4" data-duration="11.5" data-track-index="4">
+    <span class="chip on" id="ch1">1. Nalozi</span>
+    <span class="chip" id="ch2">2. Traži</span>
+    <span class="chip" id="ch3">3. Otvori nalog</span>
+  </div>
+  <div id="capsB" class="clip" data-start="15.5" data-duration="17.5" data-track-index="5">
+    <span class="chip on" id="ch4">Širina</span>
+    <span class="chip" id="ch5">4. Sačuvaj izmjene</span>
+    <div id="ring"></div>
+    <div id="pin"></div>
+  </div>
+
+  <div id="result" class="clip" data-start="33" data-duration="5" data-track-index="6">
+    <div id="fieldCard">
+      <div class="lab">Širina</div>
+      <div class="inp">185 cm</div>
+    </div>
+    <div id="saved">Sačuvano na nalogu ORD-00003 · Tri kuhinje za apartmane</div>
+  </div>
+
+  <div id="cta" class="clip" data-start="38" data-duration="4" data-track-index="7">
+    <img id="ctaLogo" src="assets/brand/radninalozi_logo.svg" alt="Radni nalozi" />
+    <div id="ctaLine">Mjera je na nalogu.</div>
+    <div id="ctaUrl">radninalozi.ba</div>
+  </div>
+
+  <audio id="sfx-search" src="assets/sfx/tick.wav" data-start="6.98" data-duration="0.16"></audio>
+  <audio id="sfx-trazi" src="assets/sfx/tick.wav" data-start="9.49" data-duration="0.16"></audio>
+  <audio id="sfx-order" src="assets/sfx/tick.wav" data-start="12.01" data-duration="0.16"></audio>
+  <audio id="sfx-sirina" src="assets/sfx/tick.wav" data-start="16.05" data-duration="0.16"></audio>
+  <audio id="sfx-save" src="assets/sfx/tick.wav" data-start="19.66" data-duration="0.16"></audio>
+</div>
+<script>
+(function () {
+  var tl = gsap.timeline({ paused: true });
+  tl.fromTo("#tKicker", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0.1);
+  tl.fromTo("#tH", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 0.25);
+  tl.fromTo("#tSub", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.7);
+
+  tl.fromTo("#ch2", { opacity: 0.4 }, { opacity: 1, duration: 0.2, ease: "none" }, 6.9);
+  tl.to("#ch2", { backgroundColor: "#0F6E56", color: "#F7F6F3", borderColor: "#0F6E56", duration: 0.15, ease: "none" }, 6.9);
+  tl.fromTo("#ch3", { opacity: 0.4 }, { opacity: 1, duration: 0.2, ease: "none" }, 12.0);
+  tl.to("#ch3", { backgroundColor: "#0F6E56", color: "#F7F6F3", borderColor: "#0F6E56", duration: 0.15, ease: "none" }, 12.0);
+
+  tl.fromTo("#vField", { scale: 1 }, { scale: 1.12, duration: 1.2, ease: "sine.inOut" }, 15.55);
+  tl.fromTo("#ring", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 15.9);
+  tl.fromTo("#pin", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 16.05);
+  tl.to("#ch5", { backgroundColor: "#0F6E56", color: "#F7F6F3", borderColor: "#0F6E56", duration: 0.15, ease: "none" }, 19.5);
+  tl.fromTo("#vField", { scale: 1.12 }, { scale: 1.04, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 19.4);
+
+  tl.fromTo("#fieldCard", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.inOut" }, 33.05);
+  tl.fromTo("#saved", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 33.4);
+
+  tl.fromTo("#ctaLogo", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 38.05);
+  tl.fromTo("#ctaLine", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 38.2);
+  tl.fromTo("#ctaUrl", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 38.35);
+  tl.set({}, {}, 42);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+})();
+</script>
+</body>
+</html>
