@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8" />
+<style>
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400 800;src:url("../assets/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400 800;src:url("../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#F7F6F3;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#1A1C1E}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:14px;padding:70px 36px 28px;height:1080px}
+.cell{background:#FAF8F2;border:2px solid #1A1C1E;border-radius:10px;overflow:hidden;position:relative}
+.lab{position:absolute;left:10px;top:8px;font-size:12px;font-weight:800;letter-spacing:.08em;color:#0F6E56}
+.msg{position:absolute;left:36px;top:18px;font-size:22px;font-weight:800}
+.fan{position:absolute;left:50%;top:58%;width:70px;height:92px;margin-left:-35px;background:#F4EBD8;border:2px solid #1A1C1E;border-radius:6px;transform-origin:50% 100%}
+img.logo{position:absolute;right:10px;top:8px;width:28px;height:28px;filter:none}
+</style>
+</head>
+<body>
+<div class="msg">Svi otvoreni nalozi su na jednoj listi.</div>
+<div class="grid">
+  <div class="cell" style="background:#6B4A2E"><div class="lab">1 HOOK</div><div style="position:absolute;left:24px;top:48px;color:#F7F6F3;font-weight:800;font-size:28px">PUNO POSLOVA</div></div>
+  <div class="cell"><div class="lab">2 RAZBACANO</div><div style="position:absolute;left:30px;top:50px;width:120px;height:70px;border:3px solid #1A1C1E;transform:rotate(-8deg);background:#F7F6F3"></div><div style="position:absolute;left:110px;top:70px;width:120px;height:70px;border:3px solid #1A1C1E;transform:rotate(6deg);background:#F7F6F3"></div></div>
+  <div class="cell"><div class="lab">3 NALOZI</div><div style="position:absolute;left:24px;right:24px;top:48px;bottom:18px;border:1px solid #D5D1C8;background:#F8F9FF;border-radius:8px;padding:10px;font-size:13px;font-weight:700">Broj · Naslov · Status</div></div>
+  <div class="cell" style="background:#5C3E28"><div class="lab" style="color:#E6F2EE">4 FAN</div><div class="fan" style="transform:rotate(-32deg) translate(-40px,-10px)"></div><div class="fan" style="transform:rotate(-12deg)"></div><div class="fan" style="transform:rotate(12deg)"></div><div class="fan" style="transform:rotate(32deg) translate(40px,-10px)"></div></div>
+  <div class="cell"><div class="lab">5 HITNO</div><div style="position:absolute;left:40px;top:70px;width:90px;height:90px;border-radius:50%;border:10px solid #5C6570"></div><div style="position:absolute;left:160px;top:90px;font-weight:800;color:#B54708">Samo hitni</div></div>
+  <div class="cell"><div class="lab">6 SPREMNO</div><div style="position:absolute;left:28px;top:70px;background:#0F6E56;color:#F7F6F3;border-radius:999px;padding:8px 14px;font-weight:800">Spremno za montažu</div></div>
+  <div class="cell"><div class="lab">7 ISTA LISTA</div><div style="position:absolute;left:24px;top:56px;width:180px;height:110px;border:2px solid #D5D1C8;border-radius:8px"></div><div style="position:absolute;left:220px;top:50px;width:70px;height:130px;border:6px solid #1A1C1E;border-radius:12px;background:#EEF1EA"></div></div>
+  <div class="cell"><div class="lab">8 OTVORENI</div><div class="fan" style="transform:rotate(-20deg)"></div><div class="fan" style="transform:rotate(20deg)"></div></div>
+  <div class="cell"><div class="lab">9 CTA</div><img class="logo" src="../assets/brand/radninalozi_logo.svg" alt="" style="left:50%;top:40%;width:88px;height:88px;margin-left:-44px;right:auto" /><div style="position:absolute;left:0;right:0;bottom:28px;text-align:center;font-weight:800">SVE NA JEDNOM MJEŠTU</div></div>
+</div>
+</body>
+</html>
